@@ -149,7 +149,7 @@ public class Filter {
 
     @Nullable
     protected Object getValue(Datastore datastore) {
-        if (!mapped) {
+        if (!mapped && value != null) {
             PathTarget target = pathTarget(datastore.getMapper());
             OperationTarget operationTarget = new OperationTarget(pathTarget, value);
             this.value = operationTarget.getValue();
